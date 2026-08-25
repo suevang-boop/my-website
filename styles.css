@@ -308,7 +308,7 @@ section {
 .play-btn img {
   width: 28px;
   height: 28px;
-  filter: brightness(10);
+  filter: brightness(0) invert(1);
 }
 
 .progress-bar {

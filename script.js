@@ -46,12 +46,21 @@ const tracks = [
 let currentTrack = 0;
 
 // Set initial track source
-audio.src = tracks[currentTrack].src;
-trackTitle.textContent = tracks[currentTrack].title;
+if (audio && tracks.length > 0) {
+  audio.src = tracks[currentTrack].src;
+  trackTitle.textContent = tracks[currentTrack].title;
+}
+
+// Log audio errors
+audio.onerror = function () {
+  console.log('Audio failed to load:', audio.src);
+};
 
 function togglePlay() {
   if (audio.paused) {
-    audio.play();
+    audio.play().catch(function (err) {
+      console.log('Audio play failed:', err);
+    });
     playBtn.classList.add('is-playing');
     playBtn.setAttribute('aria-label', 'Pause');
   } else {
@@ -79,20 +88,24 @@ function updateProgress() {
   }
 }
 
-playBtn.addEventListener('click', togglePlay);
-prevBtn.addEventListener('click', function () { switchTrack(-1); });
-nextBtn.addEventListener('click', function () { switchTrack(1); });
-audio.addEventListener('timeupdate', updateProgress);
+if (playBtn) playBtn.addEventListener('click', togglePlay);
+if (prevBtn) prevBtn.addEventListener('click', function () { switchTrack(-1); });
+if (nextBtn) nextBtn.addEventListener('click', function () { switchTrack(1); });
+if (audio) audio.addEventListener('timeupdate', updateProgress);
 
-audio.addEventListener('ended', function () {
-  currentTrack = (currentTrack + 1) % tracks.length;
-  audio.src = tracks[currentTrack].src;
-  trackTitle.textContent = tracks[currentTrack].title;
-  progressFill.style.width = '0%';
-  audio.play();
-  playBtn.classList.add('is-playing');
-  playBtn.setAttribute('aria-label', 'Pause');
-});
+if (audio) {
+  audio.addEventListener('ended', function () {
+    currentTrack = (currentTrack + 1) % tracks.length;
+    audio.src = tracks[currentTrack].src;
+    trackTitle.textContent = tracks[currentTrack].title;
+    progressFill.style.width = '0%';
+    audio.play().catch(function (err) {
+      console.log('Auto-play failed:', err);
+    });
+    playBtn.classList.add('is-playing');
+    playBtn.setAttribute('aria-label', 'Pause');
+  });
+}
 
 // Fade in sections as they scroll into view
 function handleIntersect(entries) {
