@@ -172,8 +172,16 @@ section {
 }
 
 .is-expanded > .card-content {
-  max-height: 300px;
+  max-height: 500px;
   padding: 0 1.5rem 1.5rem;
+}
+
+.card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
 }
 
 /* ===== Audio Player ===== */
@@ -321,5 +329,9 @@ footer p {
 
   .player-controls {
     gap: 1rem;
+  }
+
+  .card-image {
+    height: 140px;
   }
 }
