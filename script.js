@@ -45,6 +45,10 @@ const tracks = [
 
 let currentTrack = 0;
 
+// Set initial track source
+audio.src = tracks[currentTrack].src;
+trackTitle.textContent = tracks[currentTrack].title;
+
 function togglePlay() {
   if (audio.paused) {
     audio.play();
