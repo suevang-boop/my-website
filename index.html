@@ -112,7 +112,41 @@
       <div class="card">
         <button class="card-header">Simple Sheet Music</button>
         <div class="card-content">
-          <img src="https://images.unsplash.com/photo-1717699841849-98dcc1c6184a?w=600&h=300&fit=crop" alt="Sheet music with musical notes and symbols" class="card-image">
+          <svg class="card-image" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Different types of music notes: whole, half, quarter, eighth, and sixteenth notes">
+            <!-- Staff lines -->
+            <line x1="40" y1="50" x2="520" y2="50" stroke="#3D2B1F" stroke-width="1" opacity="0.3"/>
+            <line x1="40" y1="70" x2="520" y2="70" stroke="#3D2B1F" stroke-width="1" opacity="0.3"/>
+            <line x1="40" y1="90" x2="520" y2="90" stroke="#3D2B1F" stroke-width="1" opacity="0.3"/>
+            <line x1="40" y1="110" x2="520" y2="110" stroke="#3D2B1F" stroke-width="1" opacity="0.3"/>
+            <line x1="40" y1="130" x2="520" y2="130" stroke="#3D2B1F" stroke-width="1" opacity="0.3"/>
+            <!-- Whole note -->
+            <ellipse cx="80" cy="90" rx="16" ry="12" fill="none" stroke="#3D2B1F" stroke-width="3" transform="rotate(-15 80 90)"/>
+            <text x="80" y="165" text-anchor="middle" font-family="Lora, serif" font-size="14" font-weight="600" fill="#3D2B1F">Whole</text>
+            <text x="80" y="178" text-anchor="middle" font-family="Lora, serif" font-size="11" fill="#3D2B1F">4 beats</text>
+            <!-- Half note -->
+            <ellipse cx="190" cy="90" rx="14" ry="10" fill="none" stroke="#3D2B1F" stroke-width="3" transform="rotate(-15 190 90)"/>
+            <line x1="204" y1="86" x2="204" y2="40" stroke="#3D2B1F" stroke-width="2.5"/>
+            <text x="190" y="165" text-anchor="middle" font-family="Lora, serif" font-size="14" font-weight="600" fill="#3D2B1F">Half</text>
+            <text x="190" y="178" text-anchor="middle" font-family="Lora, serif" font-size="11" fill="#3D2B1F">2 beats</text>
+            <!-- Quarter note -->
+            <ellipse cx="300" cy="90" rx="12" ry="9" fill="#3D2B1F" transform="rotate(-15 300 90)"/>
+            <line x1="312" y1="86" x2="312" y2="40" stroke="#3D2B1F" stroke-width="2.5"/>
+            <text x="300" y="165" text-anchor="middle" font-family="Lora, serif" font-size="14" font-weight="600" fill="#3D2B1F">Quarter</text>
+            <text x="300" y="178" text-anchor="middle" font-family="Lora, serif" font-size="11" fill="#3D2B1F">1 beat</text>
+            <!-- Eighth note -->
+            <ellipse cx="400" cy="90" rx="12" ry="9" fill="#3D2B1F" transform="rotate(-15 400 90)"/>
+            <line x1="412" y1="86" x2="412" y2="40" stroke="#3D2B1F" stroke-width="2.5"/>
+            <path d="M412 40 Q420 50 412 60" fill="none" stroke="#3D2B1F" stroke-width="2.5"/>
+            <text x="400" y="165" text-anchor="middle" font-family="Lora, serif" font-size="14" font-weight="600" fill="#3D2B1F">Eighth</text>
+            <text x="400" y="178" text-anchor="middle" font-family="Lora, serif" font-size="11" fill="#3D2B1F">&frac12; beat</text>
+            <!-- Sixteenth note -->
+            <ellipse cx="490" cy="90" rx="12" ry="9" fill="#3D2B1F" transform="rotate(-15 490 90)"/>
+            <line x1="502" y1="86" x2="502" y2="40" stroke="#3D2B1F" stroke-width="2.5"/>
+            <path d="M502 40 Q510 50 502 60" fill="none" stroke="#3D2B1F" stroke-width="2.5"/>
+            <path d="M502 48 Q510 58 502 68" fill="none" stroke="#3D2B1F" stroke-width="2.5"/>
+            <text x="490" y="165" text-anchor="middle" font-family="Lora, serif" font-size="14" font-weight="600" fill="#3D2B1F">16th</text>
+            <text x="490" y="178" text-anchor="middle" font-family="Lora, serif" font-size="11" fill="#3D2B1F">&frac14; beat</text>
+          </svg>
           <p>Sheet music tells you which notes to play and for how long. Start by learning whole notes, half notes, and quarter notes. Practice reading simple melodies before moving to chords.</p>
         </div>
       </div>
