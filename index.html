@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Piano Basics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#hero" class="nav-link active">Home</a>
+    <a href="#getting-started" class="nav-link">Getting Started</a>
+    <a href="#music-basics" class="nav-link">Music Basics</a>
+    <a href="#easy-songs" class="nav-link">Easy Songs</a>
+    <a href="#player" class="nav-link">Listen</a>
+  </nav>
+
+  <header id="hero" class="fade-in">
+    <h1>Learn Piano Basics</h1>
+    <p>A relaxed, beginner-friendly guide to starting your piano journey.</p>
+  </header>
+
+  <main>
+
+    <section id="getting-started" class="fade-in">
+      <h2>Getting Started</h2>
+
+      <div class="card">
+        <button class="card-header">Posture &amp; Sitting</button>
+        <div class="card-content">
+          <p>Sit up straight but stay relaxed. Your feet should rest flat on the floor and your elbows should be slightly above the keys. A good bench height makes all the difference.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Hand Position</button>
+        <div class="card-content">
+          <p>Curve your fingers gently, like you're holding a small ball. Let your fingertips — not your flat fingers — press the keys. Keep your wrists loose and slightly raised.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Your First Tips</button>
+        <div class="card-content">
+          <p>Start slow and be patient with yourself. Practice a little every day instead of a lot once a week. Most importantly, have fun — the piano is meant to be enjoyed!</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="music-basics" class="fade-in">
+      <h2>Music Basics</h2>
+
+      <div class="card">
+        <button class="card-header">Reading Notes</button>
+        <div class="card-content">
+          <p>Music is written on a staff with five lines and four spaces. Each line and space represents a note. The treble clef (top staff) is for higher notes, usually played with your right hand.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Keys &amp; Scales</button>
+        <div class="card-content">
+          <p>A piano has 88 keys — 52 white and 36 black. White keys represent natural notes (A, B, C, D, E, F, G). Black keys are sharps and flats. A scale is a sequence of notes played in order.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Simple Sheet Music</button>
+        <div class="card-content">
+          <p>Sheet music tells you which notes to play and for how long. Start by learning whole notes, half notes, and quarter notes. Practice reading simple melodies before moving to chords.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="easy-songs" class="fade-in">
+      <h2>Easy First Songs</h2>
+
+      <div class="card">
+        <button class="card-header">Twinkle, Twinkle, Little Star</button>
+        <div class="card-content">
+          <p>A classic first song. It uses only the C major scale and a simple rhythm. Great for practicing note reading and getting comfortable with the keyboard layout.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Ode to Joy</button>
+        <div class="card-content">
+          <p>Beethoven's famous melody is surprisingly beginner-friendly. It moves step by step with a steady rhythm, making it perfect for building confidence.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-header">Mary Had a Little Lamb</button>
+        <div class="card-content">
+          <p>Simple, recognizable, and fun to play. This song helps you practice moving between just a few notes and builds finger coordination.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="player" class="fade-in">
+      <h2>Listen &amp; Learn</h2>
+
+      <div class="audio-player">
+        <span class="track-title">C Major Scale</span>
+
+        <div class="player-controls">
+          <button class="prev-btn" aria-label="Previous track">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233D2B1F' stroke-width='2'%3E%3Cpolygon points='19 20 9 12 19 4'/%3E%3Cline x1='5' y1='4' x2='5' y2='20'/%3E%3C/svg%3E" alt="Previous track icon">
+          </button>
+          <button class="play-btn" aria-label="Play">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%233D2B1F'%3E%3Cpolygon points='5 3 19 12 5 21'/%3E%3C/svg%3E" alt="Play button icon">
+          </button>
+          <button class="next-btn" aria-label="Next track">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233D2B1F' stroke-width='2'%3E%3Cpolygon points='5 4 15 12 5 20'/%3E%3Cline x1='19' y1='5' x2='19' y2='19'/%3E%3C/svg%3E" alt="Next track icon">
+          </button>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <audio id="audio-source">
+        <source src="audio/c-major-scale.mp3" type="audio/mpeg">
+      </audio>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Keep practicing and enjoy the music.</p>
+  </footer>
+
+</body>
+</html>
