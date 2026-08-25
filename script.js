@@ -38,9 +38,9 @@ const progressFill = document.querySelector('.progress-fill');
 const trackTitle = document.querySelector('.track-title');
 
 const tracks = [
-  { title: 'C Major Scale', src: 'audio/c-major-scale.mp3' },
-  { title: 'Twinkle Twinkle', src: 'audio/twinkle-twinkle.mp3' },
-  { title: 'Ode to Joy', src: 'audio/ode-to-joy.mp3' }
+  { title: 'Satie — Gymnopédie No. 1', src: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Gymnopedie_No._1..ogg' },
+  { title: 'Bach — Prelude in C Major', src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg' },
+  { title: 'Beethoven — Für Elise', src: 'https://upload.wikimedia.org/wikipedia/commons/6/6c/FurElise.ogg' }
 ];
 
 let currentTrack = 0;
@@ -49,9 +49,11 @@ function togglePlay() {
   if (audio.paused) {
     audio.play();
     playBtn.classList.add('is-playing');
+    playBtn.setAttribute('aria-label', 'Pause');
   } else {
     audio.pause();
     playBtn.classList.remove('is-playing');
+    playBtn.setAttribute('aria-label', 'Play');
   }
 }
 
@@ -80,6 +82,7 @@ audio.addEventListener('timeupdate', updateProgress);
 
 audio.addEventListener('ended', function () {
   playBtn.classList.remove('is-playing');
+  playBtn.setAttribute('aria-label', 'Play');
   progressFill.style.width = '0%';
   currentTrack = (currentTrack + 1) % tracks.length;
   audio.src = tracks[currentTrack].src;
