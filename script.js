@@ -81,12 +81,13 @@ nextBtn.addEventListener('click', function () { switchTrack(1); });
 audio.addEventListener('timeupdate', updateProgress);
 
 audio.addEventListener('ended', function () {
-  playBtn.classList.remove('is-playing');
-  playBtn.setAttribute('aria-label', 'Play');
-  progressFill.style.width = '0%';
   currentTrack = (currentTrack + 1) % tracks.length;
   audio.src = tracks[currentTrack].src;
   trackTitle.textContent = tracks[currentTrack].title;
+  progressFill.style.width = '0%';
+  audio.play();
+  playBtn.classList.add('is-playing');
+  playBtn.setAttribute('aria-label', 'Pause');
 });
 
 // Fade in sections as they scroll into view
