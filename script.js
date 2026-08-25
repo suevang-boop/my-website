@@ -43,6 +43,9 @@ const tracks = [
   { title: 'Beethoven — Für Elise', src: 'https://upload.wikimedia.org/wikipedia/commons/6/6c/FurElise.ogg' }
 ];
 
+const playIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%233D2B1F'%3E%3Cpolygon points='5 3 19 12 5 21'/%3E%3C/svg%3E";
+const pauseIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%233D2B1F'%3E%3Crect x='5' y='3' width='4' height='18'/%3E%3Crect x='15' y='3' width='4' height='18'/%3E%3C/svg%3E";
+
 let currentTrack = 0;
 
 // Set initial track source
@@ -54,18 +57,20 @@ if (audio && tracks.length > 0) {
 // Log audio errors
 audio.onerror = function () {
   console.log('Audio failed to load:', audio.src);
+  trackTitle.textContent = 'Audio unavailable — try refreshing';
 };
 
 function togglePlay() {
+  const img = playBtn.querySelector('img');
   if (audio.paused) {
     audio.play().catch(function (err) {
       console.log('Audio play failed:', err);
     });
-    playBtn.classList.add('is-playing');
+    img.src = pauseIcon;
     playBtn.setAttribute('aria-label', 'Pause');
   } else {
     audio.pause();
-    playBtn.classList.remove('is-playing');
+    img.src = playIcon;
     playBtn.setAttribute('aria-label', 'Play');
   }
 }
@@ -99,11 +104,8 @@ if (audio) {
     audio.src = tracks[currentTrack].src;
     trackTitle.textContent = tracks[currentTrack].title;
     progressFill.style.width = '0%';
-    audio.play().catch(function (err) {
-      console.log('Auto-play failed:', err);
-    });
-    playBtn.classList.add('is-playing');
-    playBtn.setAttribute('aria-label', 'Pause');
+    playBtn.querySelector('img').src = playIcon;
+    playBtn.setAttribute('aria-label', 'Play');
   });
 }
 
