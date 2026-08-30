@@ -163,21 +163,43 @@ section {
   transition: background-color 0.3s ease;
 }
 
-.card-header::after {
-  content: '+';
-  font-size: 1.5rem;
-  font-weight: 400;
+.card-title {
+  flex: 1;
+  text-align: left;
+}
+
+.card-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--body-font);
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--brand);
-  transition: transform 0.3s ease;
+  background-color: rgba(196, 135, 142, 0.12);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-toggle::before {
+  content: '+';
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .card-header:hover {
   background-color: rgba(196, 135, 142, 0.08);
 }
 
-.is-expanded > .card-header::after {
+.is-expanded > .card-header .card-toggle {
+  background-color: var(--brand);
+  color: var(--bg);
+}
+
+.is-expanded > .card-header .card-toggle::before {
   content: '−';
-  transform: rotate(180deg);
 }
 
 .card-content {
